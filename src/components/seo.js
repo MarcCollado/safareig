@@ -1,5 +1,3 @@
-import React from 'react';
-
 import useSiteMetadata from '../utils/useSiteMetadata';
 
 // Rendered from each page's Head export

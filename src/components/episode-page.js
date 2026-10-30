@@ -1,4 +1,3 @@
-import React from 'react';
 import Cover from '../components/cover';
 import Episode from '../components/episode';
 import Follow from '../components/follow';

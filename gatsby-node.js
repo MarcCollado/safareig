@@ -163,3 +163,25 @@ exports.createPages = async ({ graphql, actions, reporter }) => {
     });
   });
 };
+
+// Import the SVGs in content/assets as React components
+exports.onCreateWebpackConfig = ({ actions, getConfig, rules }) => {
+  const config = getConfig();
+  const imagesRule = rules.images();
+  const assets = path.resolve(__dirname, 'content/assets');
+
+  config.module.rules = [
+    ...config.module.rules.filter(
+      (rule) => String(rule.test) !== String(imagesRule.test),
+    ),
+    // Every other image keeps Gatsby's default loader
+    { ...imagesRule, exclude: { and: [assets, /\.svg$/] } },
+    {
+      test: /\.svg$/,
+      include: assets,
+      use: [{ loader: '@svgr/webpack', options: { svgo: false } }],
+    },
+  ];
+
+  actions.replaceWebpackConfig(config);
+};

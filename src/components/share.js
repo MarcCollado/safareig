@@ -1,5 +1,3 @@
-import React from 'react';
-
 import { FlatCard, CardTitle, InnerCardContainer } from '../styled/cards';
 import { FeaturedLinkComposer } from '../styled/link';
 
