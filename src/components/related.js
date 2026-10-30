@@ -1,4 +1,3 @@
-import React from 'react';
 import { Link } from 'gatsby';
 
 import { EpisodeCard, CardTitle, InnerCardContainer } from '../styled/cards';
@@ -22,10 +21,10 @@ const RelatedEpisodes = ({ episodeTitle, relatedEpisodes }) => {
     });
 
   return (
-    <EpisodeCard flat>
+    <EpisodeCard $flat>
       <InnerCardContainer>
         <CardTitle>
-          <RelatedSvg />
+          <RelatedSvg aria-hidden="true" />
           <h2>Capítols Relacionats</h2>
         </CardTitle>
         <p>

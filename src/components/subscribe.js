@@ -1,4 +1,3 @@
-import React from 'react';
 import { useStaticQuery, graphql } from 'gatsby';
 import { GatsbyImage } from 'gatsby-plugin-image';
 import styled from 'styled-components';
@@ -43,17 +42,6 @@ const Subscribe = () => {
       ApplePodcasts: allFile(
         filter: {
           absolutePath: { regex: "/assets/podcasts/apple-podcasts.png/" }
-        }
-      ) {
-        nodes {
-          childImageSharp {
-            gatsbyImageData
-          }
-        }
-      }
-      GooglePodcasts: allFile(
-        filter: {
-          absolutePath: { regex: "/assets/podcasts/google-podcasts.png/" }
         }
       ) {
         nodes {
@@ -121,7 +109,7 @@ const Subscribe = () => {
     <Card>
       <InnerCardContainer>
         <CardTitle>
-          <SubscribeSvg />
+          <SubscribeSvg aria-hidden="true" />
           <h2>Subscriu-te</h2>
         </CardTitle>
         <p>Des d'allà on siguis, sigues el primer en escoltar-nos.</p>

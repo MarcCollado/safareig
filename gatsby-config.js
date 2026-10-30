@@ -55,7 +55,6 @@ module.exports = {
           },
           `gatsby-remark-autolink-headers`,
           `gatsby-remark-copy-linked-files`,
-          `gatsby-remark-prismjs`,
           `gatsby-remark-smartypants`,
         ],
       },
@@ -145,14 +144,6 @@ module.exports = {
       },
     },
     `gatsby-transformer-sharp`,
-    {
-      resolve: `gatsby-plugin-react-svg`,
-      options: {
-        rule: {
-          include: /assets/,
-        },
-      },
-    },
     // OFFLINE
     // To learn more, visit: https://gatsby.dev/offline
     {
@@ -175,9 +166,9 @@ module.exports = {
       },
     },
     // UTILS & HELPERS
-    `gatsby-plugin-react-helmet`,
     `gatsby-plugin-sitemap`,
     `gatsby-plugin-styled-components`,
   ],
+  jsxRuntime: `automatic`,
   trailingSlash: `never`,
 };

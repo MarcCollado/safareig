@@ -35,7 +35,7 @@ exports.createPages = async ({ graphql, actions, reporter }) => {
 
   // Create a page for each episode through path
   if (episodesLength > 0 && episodesLength === episodesCount) {
-    episodes.forEach((e, i) => {
+    episodes.forEach((e) => {
       // Get episode information from XML
       const {
         title,
@@ -51,31 +51,14 @@ exports.createPages = async ({ graphql, actions, reporter }) => {
       );
       const { showNotes } = utils.trimDescriptions(e.contentSnippet, e.content);
 
-      // Find previous and next episode
-      const previous = i === episodesLength - 1 ? null : episodes[i + 1];
-      const next = i === 0 ? null : episodes[i - 1];
-
-      // Generate related episodes
-      let relatedEpisodes = [];
-
-      // Use getRandom function to use with commonJS
-      // The ES6 version doesn't require the function
-      const relatedEpisodesNumbers = utils.getRelatedEpisodes(
-        2,
-        episodesCount,
-        episodeNumber,
-        utils.getRandom,
-      );
-      relatedEpisodesNumbers.forEach((relatedEpisodeNumber) => {
-        const relatedEpisode = episodes.find(
-          (e) => e.itunes.episode == relatedEpisodeNumber,
-        );
-        const relatedEpisodeTitle = relatedEpisode.title;
-        relatedEpisodes = [
-          ...relatedEpisodes,
-          { title: relatedEpisodeTitle, episodeNumber: relatedEpisodeNumber },
-        ];
-      });
+      // Generate three related episodes, picked at random from every other
+      // episode but the first one
+      const relatedEpisodes = utils
+        .getRandomItems(
+          episodes.filter((r) => r !== e && parseInt(r.itunes.episode) > 1),
+          3,
+        )
+        .map((r) => ({ title: r.title, episodeNumber: r.itunes.episode }));
 
       createPage({
         component: episodePage,
@@ -85,8 +68,6 @@ exports.createPages = async ({ graphql, actions, reporter }) => {
           showNotes,
           date,
           episodeNumber,
-          next,
-          previous,
           relatedEpisodes,
           title,
         },
@@ -135,20 +116,33 @@ exports.createPages = async ({ graphql, actions, reporter }) => {
     return;
   }
 
-  // posts -> [{ node }, { node }, ..., { node }]
-  const posts = postsGQL.data.allMarkdownRemark.edges;
+  // posts -> [node, node, ..., node]
+  const posts = postsGQL.data.allMarkdownRemark.edges.map((p) => p.node);
+
+  // Only what PostLink needs, so a post's page data doesn't carry the full
+  // HTML of its adjacent posts
+  const toPostLink = (node) =>
+    node && {
+      id: node.id,
+      frontmatter: node.frontmatter,
+      timeToRead: node.timeToRead,
+    };
 
   // Create a page for each post through path
   posts.forEach((post, index) => {
     const { author, date, featured, meta, path, published, tags, title } =
-      post.node.frontmatter;
-    const { html, timeToRead } = post.node;
-    // Get the previous and next post
-    const prev =
-      index === posts.length - 1 ? posts[index].node : posts[index + 1].node;
-    const next = index === 0 ? posts[index].node : posts[index - 1].node;
-    // Get a random post for the last post since there's no "next" for it
-    const rdm = posts[utils.getRandom(0, posts.length - 1)].node;
+      post.frontmatter;
+    const { html, timeToRead } = post;
+    // Get the previous (older) and next (newer) post
+    const older = posts[index + 1];
+    const newer = posts[index - 1];
+    // The oldest and newest posts get a random post in place of the missing one
+    const [random] = utils.getRandomItems(
+      posts.filter((p) => p !== post && p !== older && p !== newer),
+      1,
+    );
+    const prev = toPostLink(older || random);
+    const next = toPostLink(newer || random);
 
     createPage({
       component: postPage,
@@ -161,7 +155,6 @@ exports.createPages = async ({ graphql, actions, reporter }) => {
         next,
         prev,
         published,
-        rdm,
         tags,
         timeToRead,
         title,
@@ -169,4 +162,26 @@ exports.createPages = async ({ graphql, actions, reporter }) => {
       path: path,
     });
   });
+};
+
+// Import the SVGs in content/assets as React components
+exports.onCreateWebpackConfig = ({ actions, getConfig, rules }) => {
+  const config = getConfig();
+  const imagesRule = rules.images();
+  const assets = path.resolve(__dirname, 'content/assets');
+
+  config.module.rules = [
+    ...config.module.rules.filter(
+      (rule) => String(rule.test) !== String(imagesRule.test),
+    ),
+    // Every other image keeps Gatsby's default loader
+    { ...imagesRule, exclude: { and: [assets, /\.svg$/] } },
+    {
+      test: /\.svg$/,
+      include: assets,
+      use: [{ loader: '@svgr/webpack', options: { svgo: false } }],
+    },
+  ];
+
+  actions.replaceWebpackConfig(config);
 };

@@ -1,4 +1,3 @@
-import React from 'react';
 import styled from 'styled-components';
 
 import Chevron from '../styled/chevron';
@@ -48,7 +47,7 @@ const FeaturedLinkContainer = styled.div`
 // Adds space to FeaturedLinks inside cards
 const CardLinkContainer = styled(FeaturedLinkContainer)`
   padding-block-start: ${(props) =>
-    props.isCard ? `${fluid(12, 16)}` : `0px`};
+    props.$isCard ? `${fluid(12, 16)}` : `0px`};
 `;
 
 // Text inside FeaturedLinkContainer
@@ -56,7 +55,7 @@ export const FeaturedLinkText = styled.p`
   margin: 0px;
   font-weight: 600;
   color: ${(props) =>
-    props.color === 'black' ? 'var(--black)' : 'var(--darkBlue)'};
+    props.$color === 'black' ? 'var(--black)' : 'var(--darkBlue)'};
 `;
 
 export const FeaturedLinkComposer = ({
@@ -71,13 +70,13 @@ export const FeaturedLinkComposer = ({
   return href ? (
     <a href={href} target="_blank" rel="noreferrer">
       <FeaturedLinkContainer>
-        <FeaturedLinkText color={color}>{text}</FeaturedLinkText>
+        <FeaturedLinkText $color={color}>{text}</FeaturedLinkText>
         {arrow && <Chevron color={color} />}
       </FeaturedLinkContainer>
     </a>
   ) : (
-    <CardLinkContainer isCard={isCard}>
-      <FeaturedLinkText color={color}>{text}</FeaturedLinkText>
+    <CardLinkContainer $isCard={isCard}>
+      <FeaturedLinkText $color={color}>{text}</FeaturedLinkText>
       {arrow && <Chevron color={color} />}
     </CardLinkContainer>
   );
@@ -91,7 +90,7 @@ export const FeaturedLinkComposer = ({
 
 const RichLinkContainer = styled.div`
   margin: 12px 0px;
-  margin-block-start: ${(props) => (props.withImage ? '12px' : '24px')};
+  margin-block-start: ${(props) => (props.$withImage ? '12px' : '24px')};
   display: flex;
   flex-flow: row nowrap;
   justify-content: flex-start;
@@ -103,8 +102,8 @@ const RichLinkContainer = styled.div`
 
   & p {
     margin: 0px 0px 0px 16px;
-    margin-inline-start: ${(props) => (props.withImage ? '16px' : '0px')};
-    margin-inline-end: ${(props) => (props.withImage ? '0px' : '4px')};
+    margin-inline-start: ${(props) => (props.$withImage ? '16px' : '0px')};
+    margin-inline-end: ${(props) => (props.$withImage ? '0px' : '4px')};
   }
 
   & svg {
@@ -129,7 +128,7 @@ const RichLinkContainer = styled.div`
 
     &:hover {
       background-color: ${(props) =>
-        props.flat ? 'var(--white)' : 'var(--gray)'};
+        props.$flat ? 'var(--white)' : 'var(--gray)'};
     }
   }
 `;
@@ -141,7 +140,7 @@ export const RichLinkText = styled.p`
 export const RichLinkComposer = ({ children, flat, withImage }) => (
   // flat: background:gray — hover:white
   // withImage: link has image
-  <RichLinkContainer flat={flat} withImage={withImage}>
+  <RichLinkContainer $flat={flat} $withImage={withImage}>
     {children}
     <Chevron color="gray" />
   </RichLinkContainer>
@@ -149,20 +148,24 @@ export const RichLinkComposer = ({ children, flat, withImage }) => (
 
 // PILL LINKS
 
-const PillText = styled.button`
-  border: none;
+// Always nested in a link, so it's styled like a button without being one
+const PillText = styled.span`
   border-radius: 32px;
   padding: 8px 24px;
   display: inline-block;
+  font-weight: 600;
+  text-align: center;
+  color: var(--black);
+  background-color: var(--gray);
   transition: all 250ms ease-in-out;
-
-  // Support for close (X) SVG on mobile
-  & > svg {
-    margin: -0px -15px -5px;
-  }
 
   @media (min-width: 768px) {
     padding: ${fluid(8, 16)} 24px;
+
+    &:hover {
+      background-color: var(--darkBlue);
+      color: var(--white);
+    }
   }
 `;
 

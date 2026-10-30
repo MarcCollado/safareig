@@ -1,5 +1,3 @@
-import React from 'react';
-
 import { FlatCard, CardTitle, InnerCardContainer } from '../styled/cards';
 import { FeaturedLinkComposer } from '../styled/link';
 
@@ -12,7 +10,7 @@ const Share = () => (
     <a href="https://twitter.com/safareigfm">
       <InnerCardContainer>
         <CardTitle>
-          <ShareSvg />
+          <ShareSvg aria-hidden="true" />
           <h2>Fes Safareig</h2>
         </CardTitle>
         <p>

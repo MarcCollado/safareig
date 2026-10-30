@@ -1,4 +1,3 @@
-import React from 'react';
 import { Link } from 'gatsby';
 import styled from 'styled-components';
 
@@ -63,7 +62,7 @@ const PostLink = ({
       <Link to={path}>
         <InnerCardContainer>
           <CardTitle>
-            <PostIcon />
+            <PostIcon aria-hidden="true" />
             <h2>{title}</h2>
           </CardTitle>
           <p>{excerpt}</p>

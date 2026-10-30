@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
 import styled from 'styled-components';
 // import addToMailchimp from 'gatsby-plugin-mailchimp';
 
@@ -106,7 +106,7 @@ const SubscribeButlleti = () => {
           name="name"
           id="name"
           placeholder="El teu nom"
-          autocomplete="false"
+          autoComplete="off"
           // minlength="4"
           value={name}
           onChange={(e) => setName(e.target.value)}
@@ -118,7 +118,7 @@ const SubscribeButlleti = () => {
           name="surname"
           id="surname"
           placeholder="El teu cognom"
-          autocomplete="false"
+          autoComplete="off"
           // minlength="4"
           value={surname}
           onChange={(e) => setSurname(e.target.value)}
@@ -130,7 +130,7 @@ const SubscribeButlleti = () => {
           name="email"
           id="email"
           placeholder="El teu correu"
-          autocomplete="off"
+          autoComplete="off"
           // minlength="8"
           value={email}
           onChange={(e) => setEmail(e.target.value)}

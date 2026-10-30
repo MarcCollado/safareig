@@ -1,4 +1,3 @@
-import React from 'react';
 import { Link } from 'gatsby';
 
 import { EpisodeCard, CardTitle, InnerCardContainer } from '../styled/cards';
@@ -25,7 +24,7 @@ const StartHere = ({ startEpisodes }) => {
     <EpisodeCard>
       <InnerCardContainer>
         <CardTitle>
-          <StartHereSvg />
+          <StartHereSvg aria-hidden="true" />
           <h2>Comença Aquí</h2>
         </CardTitle>
         <p>

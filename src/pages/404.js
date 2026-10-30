@@ -1,16 +1,15 @@
-import React, { useState, useEffect } from 'react';
 import { graphql, Link } from 'gatsby';
 import { GatsbyImage } from 'gatsby-plugin-image';
 import styled from 'styled-components';
 
 import Footer from '../components/footer';
+import Seo from '../components/seo';
 import { FullPageCard, InnerCardContainer } from '../styled/cards';
 import { PillLinkComposer } from '../styled/link';
 import { GlobalContainer, MainContainer } from '../utils/containers';
 
-import useIsDesktop from '../utils/useIsDesktop';
 import { fluid } from '../utils/fluid';
-import { getRandom } from '../utils/random';
+import useRandomEpisode from '../utils/useRandomEpisode';
 
 const FourOFourImage = styled.div`
   width: 100%;
@@ -19,6 +18,19 @@ const FourOFourImage = styled.div`
 
   @media (min-width: 768px) {
     margin-block-end: ${fluid(24, 36)};
+  }
+`;
+
+// Art direction: each image is only displayed (and lazy loaded) on its viewport
+const MobileOnly = styled.div`
+  @media (min-width: 768px) {
+    display: none;
+  }
+`;
+
+const DesktopOnly = styled.div`
+  @media (max-width: 767.98px) {
+    display: none;
   }
 `;
 
@@ -43,27 +55,12 @@ const FourOFourText = styled.p`
 `;
 
 const NotFoundPage = ({ data }) => {
-  const [isReady, setIsReady] = useState(false);
-  const isDesktop = useIsDesktop();
+  const randomEpisode = useRandomEpisode();
 
-  useEffect(() => setIsReady(true), []);
-
-  const totalCount = data.allFeedSafareigFm?.totalCount;
-  const randomEspisode = getRandom(1, totalCount);
   const fourOFourDesktop =
     data.fourOFourDesktop.nodes[0].childImageSharp.gatsbyImageData;
   const fourOFourMobile =
     data.fourOFourMobile.nodes[0].childImageSharp.gatsbyImageData;
-
-  /*
-  Art directed images implementation
-  const fourOFourImages = withArtDirection(getImage(fourOFourMobile), [
-    {
-      media: '(min-width: 768px)',
-      image: getImage(fourOFourDesktop),
-    },
-  ]);
-  */
 
   return (
     <GlobalContainer>
@@ -71,20 +68,27 @@ const NotFoundPage = ({ data }) => {
         <FullPageCard>
           <InnerCardContainer>
             <FourOFourImage>
-              <GatsbyImage
-                image={
-                  isReady && isDesktop ? fourOFourDesktop : fourOFourMobile
-                }
-                alt="Safareig 404 image"
-                style={{ width: '100%', height: '100%' }}
-              />
+              <MobileOnly>
+                <GatsbyImage
+                  image={fourOFourMobile}
+                  alt="Safareig 404 image"
+                  style={{ width: '100%', height: '100%' }}
+                />
+              </MobileOnly>
+              <DesktopOnly>
+                <GatsbyImage
+                  image={fourOFourDesktop}
+                  alt="Safareig 404 image"
+                  style={{ width: '100%', height: '100%' }}
+                />
+              </DesktopOnly>
             </FourOFourImage>
             <FourOFourContainer>
               <FourOFourText>
                 Aquesta pàgina encara no existeix, però possiblement d'això en
                 podríem parlar extensament en un capítol.
               </FourOFourText>
-              <Link to={`/${randomEspisode}`}>
+              <Link to={`/${randomEpisode}`}>
                 <PillLinkComposer text="Escolta'ns" />
               </Link>
             </FourOFourContainer>
@@ -98,11 +102,12 @@ const NotFoundPage = ({ data }) => {
 
 export default NotFoundPage;
 
+export const Head = ({ location }) => (
+  <Seo pathname={location.pathname} title="Pàgina no trobada | Safareig" />
+);
+
 export const pageQuery = graphql`
   query {
-    allFeedSafareigFm {
-      totalCount
-    }
     fourOFourMobile: allFile(
       filter: { absolutePath: { regex: "/assets/404-mobile.png/" } }
     ) {

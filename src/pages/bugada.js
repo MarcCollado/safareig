@@ -1,4 +1,3 @@
-import React from 'react';
 import { graphql } from 'gatsby';
 import styled from 'styled-components';
 
@@ -37,7 +36,7 @@ const BugadaContainer = styled(MainContainer)`
 
 // Page Component
 
-const BugadaPage = ({ data, location }) => {
+const BugadaPage = ({ data }) => {
   const posts = data.allMarkdownRemark?.edges;
 
   const renderPosts = (posts) => {
@@ -64,7 +63,6 @@ const BugadaPage = ({ data, location }) => {
 
   return (
     <GlobalContainer>
-      <Seo location={location} pageTitle="La Bugada" />
       <HeaderContainer>
         <h1>La Bugada</h1>
         <HeaderDescription>
@@ -80,6 +78,10 @@ const BugadaPage = ({ data, location }) => {
 };
 
 export default BugadaPage;
+
+export const Head = ({ location }) => (
+  <Seo pathname={location.pathname} title="La Bugada" />
+);
 
 export const pageQuery = graphql`
   query {
@@ -99,12 +101,8 @@ export const pageQuery = graphql`
             tags
             title
           }
-          html
           id
           timeToRead
-          wordCount {
-            words
-          }
         }
       }
     }
