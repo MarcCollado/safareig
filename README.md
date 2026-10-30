@@ -47,3 +47,14 @@ El teu aperitiu setmanal on analitzem com la tecnologia està canviant la societ
 - Noves icones — entre elles la de `Notes del Capítol`, que ara és un subtítol.
 - Espaiats entre contenidors, radis de les cartes, i mides de les fonts més consistents.
 - Els títols de les cartes sempre es mostren en línia.
+
+# Desenvolupament
+
+La pàgina està feta amb [Gatsby](https://www.gatsbyjs.com) i necessita Node.js 22 (vegeu `.nvmrc`).
+
+```bash
+npm ci
+npm run develop
+```
+
+Els capítols es generen a partir del feed RSS del podcast, de manera que tant `develop` com `build` necessiten accés a `media.rss.com`.

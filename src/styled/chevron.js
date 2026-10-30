@@ -5,14 +5,15 @@ import BlueChevron from '../../content/assets/chevron-blue.svg';
 import GrayChevron from '../../content/assets/chevron-gray.svg';
 import BlackChevron from '../../content/assets/chevron-black.svg';
 
+// Decorative, hidden from screen readers
 const Chevron = ({ color }) => {
   switch (color) {
     case 'gray':
-      return <GrayChevron />;
+      return <GrayChevron aria-hidden="true" />;
     case 'black':
-      return <BlackChevron />;
+      return <BlackChevron aria-hidden="true" />;
     default:
-      return <BlueChevron />;
+      return <BlueChevron aria-hidden="true" />;
   }
 };
 

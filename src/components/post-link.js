@@ -63,7 +63,7 @@ const PostLink = ({
       <Link to={path}>
         <InnerCardContainer>
           <CardTitle>
-            <PostIcon />
+            <PostIcon aria-hidden="true" />
             <h2>{title}</h2>
           </CardTitle>
           <p>{excerpt}</p>

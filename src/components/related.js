@@ -22,10 +22,10 @@ const RelatedEpisodes = ({ episodeTitle, relatedEpisodes }) => {
     });
 
   return (
-    <EpisodeCard flat>
+    <EpisodeCard $flat>
       <InnerCardContainer>
         <CardTitle>
-          <RelatedSvg />
+          <RelatedSvg aria-hidden="true" />
           <h2>Capítols Relacionats</h2>
         </CardTitle>
         <p>

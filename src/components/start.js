@@ -25,7 +25,7 @@ const StartHere = ({ startEpisodes }) => {
     <EpisodeCard>
       <InnerCardContainer>
         <CardTitle>
-          <StartHereSvg />
+          <StartHereSvg aria-hidden="true" />
           <h2>Comença Aquí</h2>
         </CardTitle>
         <p>

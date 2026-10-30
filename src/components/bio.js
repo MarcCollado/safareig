@@ -1,5 +1,5 @@
 import React from 'react';
-import { Link, useStaticQuery, graphql } from 'gatsby';
+import { Link } from 'gatsby';
 
 import {
   FeaturedLinkComposer,
@@ -8,32 +8,14 @@ import {
 } from '../styled/link';
 import { HeaderDescription } from '../styled/text';
 import { BioContainer } from '../utils/containers';
-import { getRandom } from '../utils/random';
+import useRandomEpisode from '../utils/useRandomEpisode';
+import useSiteMetadata from '../utils/useSiteMetadata';
 
 // Main Components
 
 const Bio = () => {
-  // GraphQL
-  const data = useStaticQuery(graphql`
-    query BioQuery {
-      site {
-        siteMetadata {
-          header
-          social {
-            twitter
-          }
-        }
-      }
-      allFeedSafareigFm {
-        totalCount
-      }
-    }
-  `);
-
-  const header = data.site.siteMetadata?.header;
-  const twitter = data.site.siteMetadata?.social.twitter;
-  const totalCount = data.allFeedSafareigFm?.totalCount;
-  const randomEspisode = getRandom(1, totalCount);
+  const { header, social } = useSiteMetadata();
+  const randomEpisode = useRandomEpisode();
 
   return (
     <BioContainer>
@@ -44,10 +26,14 @@ const Bio = () => {
         en&nbsp;català.
       </HeaderDescription>
       <InLineLinksContainer>
-        <Link to={`/${randomEspisode}`}>
+        <Link to={`/${randomEpisode}`}>
           <PillLinkComposer text="Escolta'ns" />
         </Link>
-        <FeaturedLinkComposer color="black" href={twitter} text="Segueix-nos" />
+        <FeaturedLinkComposer
+          color="black"
+          href={social.twitter}
+          text="Segueix-nos"
+        />
       </InLineLinksContainer>
     </BioContainer>
   );

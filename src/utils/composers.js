@@ -1,8 +1,3 @@
-import React from 'react';
-import { Link } from 'gatsby';
-
-import { FeaturedLinkComposer } from '../styled/link';
-
 // id must match its correspondent GraphQL query name
 export const hosts = [
   {
@@ -27,11 +22,6 @@ export const podcasts = [
     id: 'ApplePodcasts',
     name: 'Apple Podcasts',
     url: 'https://podcasts.apple.com/es/podcast/safareig/id1539383682',
-  },
-  {
-    id: 'GooglePodcasts',
-    name: 'Google Podcasts',
-    url: 'https://podcasts.google.com/feed/aHR0cHM6Ly9tZWRpYS5yc3MuY29tL3NhZmFyZWlnL2ZlZWQueG1s',
   },
   {
     id: 'Spotify',
@@ -59,30 +49,3 @@ export const podcasts = [
     url: 'https://media.rss.com/safareig/feed.xml',
   },
 ];
-
-export const NavLinks = () => (
-  <>
-    <Link to="/bugada">
-      <FeaturedLinkComposer
-        color="black"
-        text="Llegeix-nos"
-        arrow={false}
-        isCard={false}
-      />
-    </Link>
-    <FeaturedLinkComposer
-      color="black"
-      text="Segueix-nos"
-      href="https://www.twitter.com/safareigfm"
-      arrow={false}
-      isCard={false}
-    />
-    <FeaturedLinkComposer
-      color="black"
-      text="Contacta'ns"
-      href={'mailto:fem@safareig.fm'}
-      arrow={false}
-      isCard={false}
-    />
-  </>
-);

@@ -83,11 +83,7 @@ const GlobalStyles = createGlobalStyle`
     font-weight: 400;
     line-height: 1.5;
     color: var(--black);
-
-    &:focus {
-      outline: none;
-      -webkit-tap-highlight-color: transparent;
-    }
+    -webkit-tap-highlight-color: transparent;
 
     @media (min-width: 768px) {
       font-size: 16px;
@@ -108,20 +104,6 @@ const GlobalStyles = createGlobalStyle`
     @media (min-width: 768px) {
       &:hover {
         color: var(--darkBlue)
-      }
-    }
-  }
-
-  button {
-    background-color: var(--gray);
-    font-weight: 600;
-    text-align: center;
-    text-decoration: none;
-
-    @media (min-width: 768px) {
-      &:hover {
-        background-color: var(--darkBlue);
-        color: var(--white);
       }
     }
   }

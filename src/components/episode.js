@@ -1,5 +1,4 @@
 import React from 'react';
-import { useStaticQuery, graphql } from 'gatsby';
 import styled from 'styled-components';
 
 import {
@@ -15,10 +14,29 @@ import {
 } from '../styled/link';
 import { Meta } from '../styled/text';
 import { fluid } from '../utils/fluid';
+import useSiteMetadata from '../utils/useSiteMetadata';
 
 import BookmarkSvg from '../../content/assets/bookmark.svg';
 
 // Styled Components
+
+// The page's main heading, one step larger than the cards' h2
+const Title = styled(EpisodeTitle)`
+  font-size: 24px;
+  font-weight: 700;
+
+  @media (min-width: 768px) {
+    font-size: 19.2px;
+  }
+
+  @media (min-width: 1024px) {
+    font-size: 21.6px;
+  }
+
+  @media (min-width: 1280px) {
+    font-size: 24px;
+  }
+`;
 
 const Audio = styled.audio`
   width: 100%;
@@ -67,28 +85,14 @@ const Episode = ({
   title,
   url,
 }) => {
-  // GraphQL
-  const data = useStaticQuery(graphql`
-    query EpisodeQuery {
-      site {
-        siteMetadata {
-          social {
-            twitter
-          }
-        }
-      }
-    }
-  `);
-
-  const twitter = data.site.siteMetadata?.social.twitter;
+  const { social } = useSiteMetadata();
+  const shareText = encodeURIComponent(`Escolta ${title} a ${url}`);
 
   return (
-    <EpisodeCard flexFlow="column nowrap" alignItems="flex-start">
+    <EpisodeCard>
       <InnerCardContainer>
         <Meta>{date}</Meta>
-        <EpisodeTitle>
-          <big>{`${episodeNumber}: ${title}`}</big>
-        </EpisodeTitle>
+        <Title as="h1">{`${episodeNumber}: ${title}`}</Title>
         <p>{showDescription}</p>
         <Audio
           controls
@@ -97,7 +101,7 @@ const Episode = ({
           preload="none"
         ></Audio>
         <CardTitle>
-          <BookmarkSvg />
+          <BookmarkSvg aria-hidden="true" />
           <h2>Notes del Capítol</h2>
         </CardTitle>
         <ShowNotes
@@ -110,12 +114,12 @@ const Episode = ({
         ></ShowNotes>
         <InLineLinksContainer>
           <PillLinkComposer
-            href={`https://twitter.com/intent/tweet?text=Escolta ${title} a ${url}`}
+            href={`https://twitter.com/intent/tweet?text=${shareText}`}
             text="Comparteix"
           />
           <FeaturedLinkComposer
             color="black"
-            href={twitter}
+            href={social.twitter}
             text="Segueix-nos"
           />
         </InLineLinksContainer>

@@ -12,7 +12,7 @@ const Press = () => (
     <a href="https://twitter.com/safareigfm">
       <InnerCardContainer>
         <CardTitle>
-          <PressKitIcon />
+          <PressKitIcon aria-hidden="true" />
           <h2>Press Kit</h2>
         </CardTitle>
         <p>

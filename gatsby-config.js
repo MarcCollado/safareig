@@ -55,7 +55,6 @@ module.exports = {
           },
           `gatsby-remark-autolink-headers`,
           `gatsby-remark-copy-linked-files`,
-          `gatsby-remark-prismjs`,
           `gatsby-remark-smartypants`,
         ],
       },
@@ -175,7 +174,6 @@ module.exports = {
       },
     },
     // UTILS & HELPERS
-    `gatsby-plugin-react-helmet`,
     `gatsby-plugin-sitemap`,
     `gatsby-plugin-styled-components`,
   ],

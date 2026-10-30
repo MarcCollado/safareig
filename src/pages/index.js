@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React from 'react';
 import { graphql } from 'gatsby';
 import styled from 'styled-components';
 
@@ -18,8 +18,7 @@ import {
   LeftPanelContainer,
   EpisodesContainer,
 } from '../utils/containers';
-import useIsDesktop from '../utils/useIsDesktop';
-import { trimDescriptions } from '../utils/trim';
+import { trimDescriptions } from '../utils/node';
 
 const HeaderContainer = styled(MainContainer)`
   margin-block-end: 32px;
@@ -31,13 +30,6 @@ const HeaderContainer = styled(MainContainer)`
 `;
 
 const IndexPage = ({ data, location }) => {
-  const [isReady, setIsReady] = useState(false);
-  const isDesktop = useIsDesktop();
-
-  useEffect(() => setIsReady(true), []);
-
-  const siteTitle =
-    data.site.siteMetadata?.title || `Safareig | El teu podcast en català`;
   const episodes = data.allFeedSafareigFm?.nodes;
 
   const renderEpisodes = (episodes) => {
@@ -70,9 +62,13 @@ const IndexPage = ({ data, location }) => {
       return { title: episode.title, episodeNumber: i };
     });
 
-  const renderResponsiveUI = (isDesktop) => {
-    return isDesktop ? (
-      <>
+  return (
+    <GlobalContainer>
+      <HeaderContainer>
+        <Cover location={location.pathname} />
+        <Bio />
+      </HeaderContainer>
+      <MainContainer>
         <LeftPanelContainer>
           <Subscribe />
           <Share />
@@ -83,46 +79,18 @@ const IndexPage = ({ data, location }) => {
           <Start startEpisodes={generateStartEpisodes()} />
           {renderEpisodes(episodes)}
         </EpisodesContainer>
-      </>
-    ) : (
-      <>
-        <LeftPanelContainer>
-          <Subscribe />
-          <EpisodesContainer>
-            <Start startEpisodes={generateStartEpisodes()} />
-            {renderEpisodes(episodes)}
-          </EpisodesContainer>
-          <Share />
-          <Follow />
-          <Press />
-        </LeftPanelContainer>
-      </>
-    );
-  };
-
-  return (
-    <GlobalContainer>
-      <Seo location={location} pageTitle={siteTitle} />
-      <HeaderContainer>
-        <Cover location={location.pathname} />
-        <Bio />
-      </HeaderContainer>
-      <MainContainer>{isReady && renderResponsiveUI(isDesktop)}</MainContainer>
-      {isReady && <Footer />}
+      </MainContainer>
+      <Footer />
     </GlobalContainer>
   );
 };
 
 export default IndexPage;
 
+export const Head = ({ location }) => <Seo pathname={location.pathname} />;
+
 export const pageQuery = graphql`
   query {
-    site {
-      siteMetadata {
-        title
-      }
-    }
-    # Episodes
     allFeedSafareigFm(sort: { isoDate: DESC }) {
       nodes {
         title
@@ -130,28 +98,6 @@ export const pageQuery = graphql`
         isoDate(formatString: "YYYY / MM / DD")
         itunes {
           episode
-        }
-      }
-    }
-    # Podcast
-    allFeedSafareigFmMeta {
-      nodes {
-        id
-        # title
-        description
-        copyright
-        language
-        link
-        itunes {
-          author
-          categories
-          image
-          explicit
-        }
-        image {
-          link
-          # title
-          url
         }
       }
     }

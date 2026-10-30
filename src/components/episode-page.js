@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React from 'react';
 import Cover from '../components/cover';
 import Episode from '../components/episode';
 import Follow from '../components/follow';
@@ -8,39 +8,22 @@ import Seo from '../components/seo';
 import Share from '../components/share';
 import Related from '../components/related';
 import Subscribe from '../components/subscribe';
-import useIsDesktop from '../utils/useIsDesktop';
 import {
   GlobalContainer,
   MainContainer,
   LeftPanelContainer,
   EpisodesContainer,
 } from '../utils/containers';
+import useSiteMetadata from '../utils/useSiteMetadata';
 
 // Page Component
 
 const EpisodePage = ({ location, pageContext }) => {
-  const [isReady, setIsReady] = useState(false);
-  const isDesktop = useIsDesktop();
+  const { siteUrl } = useSiteMetadata();
 
-  useEffect(() => setIsReady(true), []);
-
-  const renderEpisode = (e = pageContext) => {
-    return (
-      <Episode
-        audioFile={e.audioFile}
-        date={e.date}
-        episodeNumber={e.episodeNumber}
-        showDescription={e.showDescription}
-        showNotes={e.showNotes}
-        title={e.title}
-        url={location.href}
-      />
-    );
-  };
-
-  const renderResponsiveUI = (isDesktop) => {
-    return isDesktop ? (
-      <>
+  return (
+    <GlobalContainer>
+      <MainContainer>
         <LeftPanelContainer>
           <Cover location={location.pathname} />
           <Subscribe />
@@ -49,44 +32,32 @@ const EpisodePage = ({ location, pageContext }) => {
           <Press />
         </LeftPanelContainer>
         <EpisodesContainer>
-          {renderEpisode()}
+          <Episode
+            audioFile={pageContext.audioFile}
+            date={pageContext.date}
+            episodeNumber={pageContext.episodeNumber}
+            showDescription={pageContext.showDescription}
+            showNotes={pageContext.showNotes}
+            title={pageContext.title}
+            url={`${siteUrl}${location.pathname}`}
+          />
           <Related
             episodeTitle={pageContext.title}
             relatedEpisodes={pageContext.relatedEpisodes}
           />
         </EpisodesContainer>
-      </>
-    ) : (
-      <>
-        <LeftPanelContainer>
-          <Cover location={location.pathname} />
-          <EpisodesContainer>
-            {renderEpisode()}
-            <Related
-              episodeTitle={pageContext.title}
-              relatedEpisodes={pageContext.relatedEpisodes}
-            />
-          </EpisodesContainer>
-          <Subscribe />
-          <Share />
-          <Follow />
-          <Press />
-        </LeftPanelContainer>
-      </>
-    );
-  };
-
-  return (
-    <GlobalContainer>
-      <Seo
-        pageDescription={pageContext.showDescription}
-        pageTitle={pageContext.title}
-        pageUrl={location.href}
-      />
-      <MainContainer>{isReady && renderResponsiveUI(isDesktop)}</MainContainer>
-      {isReady && <Footer />}
+      </MainContainer>
+      <Footer />
     </GlobalContainer>
   );
 };
 
 export default EpisodePage;
+
+export const Head = ({ location, pageContext }) => (
+  <Seo
+    description={pageContext.showDescription}
+    pathname={location.pathname}
+    title={pageContext.title}
+  />
+);

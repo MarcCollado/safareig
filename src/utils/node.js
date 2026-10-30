@@ -1,3 +1,5 @@
+// CommonJS so both gatsby-node.js and the site's components can use it
+
 // Generate a random Int within a given range
 exports.getRandom = function (min, max) {
   min = Math.ceil(parseInt(min));
@@ -7,26 +9,17 @@ exports.getRandom = function (min, max) {
   return Math.floor(Math.random() * (max - min) + min);
 };
 
-// Generate an array of three random and distinct Ints
-exports.getRelatedEpisodes = function (min, max, self, getRandomFunc) {
-  min = Math.ceil(parseInt(min));
-  max = Math.floor(parseInt(max));
-  self = parseInt(self);
+// Pick up to n distinct random items from an array
+exports.getRandomItems = function (items, n) {
+  const pool = [...items];
+  const picked = [];
 
-  let relatedEpisodes = [];
-  let newRandomEpisode;
-
-  while (relatedEpisodes.length < 3) {
-    newRandomEpisode = getRandomFunc(min, max);
-    if (
-      newRandomEpisode !== self &&
-      !relatedEpisodes.includes(newRandomEpisode)
-    ) {
-      relatedEpisodes = [...relatedEpisodes, newRandomEpisode];
-    }
+  while (picked.length < n && pool.length > 0) {
+    const [item] = pool.splice(exports.getRandom(0, pool.length), 1);
+    picked.push(item);
   }
 
-  return relatedEpisodes;
+  return picked;
 };
 
 exports.trimDescriptions = function (

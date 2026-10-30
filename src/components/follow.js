@@ -96,7 +96,7 @@ const Follow = () => {
     <Card>
       <InnerCardContainer>
         <CardTitle>
-          <FollowSvg />
+          <FollowSvg aria-hidden="true" />
           <h2>Segueix-nos</h2>
         </CardTitle>
         <p>No siguis tímid, connecta amb nosaltres i fem Safareig.</p>

@@ -51,17 +51,6 @@ const Subscribe = () => {
           }
         }
       }
-      GooglePodcasts: allFile(
-        filter: {
-          absolutePath: { regex: "/assets/podcasts/google-podcasts.png/" }
-        }
-      ) {
-        nodes {
-          childImageSharp {
-            gatsbyImageData
-          }
-        }
-      }
       Spotify: allFile(
         filter: { absolutePath: { regex: "/assets/podcasts/spotify.png/" } }
       ) {
@@ -121,7 +110,7 @@ const Subscribe = () => {
     <Card>
       <InnerCardContainer>
         <CardTitle>
-          <SubscribeSvg />
+          <SubscribeSvg aria-hidden="true" />
           <h2>Subscriu-te</h2>
         </CardTitle>
         <p>Des d'allà on siguis, sigues el primer en escoltar-nos.</p>
