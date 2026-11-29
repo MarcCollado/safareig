@@ -1,0 +1,4 @@
+# Build settings live here, not in the Netlify UI (Node: .nvmrc).
+[build]
+command = "npm run build"
+publish = "public"
