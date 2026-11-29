@@ -3,9 +3,6 @@
   "description": "El teu aperitiu setmanal on analitzem com la tecnologia està canviant la societat que ens envolta",
   "author": "Marc Collado",
   "license": "MIT",
-  "engines": {
-    "node": ">=22 <26"
-  },
   "dependencies": {
     "@svgr/webpack": "^8.1.0",
     "babel-plugin-styled-components": "^2.3.1",
