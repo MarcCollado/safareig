@@ -41,5 +41,54 @@
     "serve": "gatsby serve",
     "clean": "gatsby clean",
     "test": "echo \"Write tests! -> https://gatsby.dev/unit-testing\" && exit 1"
+  },
+  "overrides": {
+    "lodash": "^4.18.1",
+    "decode-uri-component": "^0.5.1",
+    "serialize-javascript": "^7.1.3",
+    "sharp": "^0.35.5",
+    "@graphql-tools/utils": "^12.0.1",
+    "immutable": "~3.8.4",
+    "tmp": "^0.2.6",
+    "uuid": "^11.1.1",
+    "file-type": "^21.3.1",
+    "webpack": "^5.104.1",
+    "@parcel/reporter-dev-server": "2.16.4",
+    "express": {
+      "path-to-regexp": "0.1.13",
+      "cookie": "^0.7.2"
+    },
+    "@parcel/bundler-default": "2.16.4",
+    "@parcel/cache": "2.16.4",
+    "@parcel/codeframe": "2.16.4",
+    "@parcel/compressor-raw": "2.16.4",
+    "@parcel/core": "2.16.4",
+    "@parcel/diagnostic": "2.16.4",
+    "@parcel/events": "2.16.4",
+    "@parcel/fs": "2.16.4",
+    "@parcel/graph": "3.6.4",
+    "@parcel/logger": "2.16.4",
+    "@parcel/markdown-ansi": "2.16.4",
+    "@parcel/namer-default": "2.16.4",
+    "@parcel/node-resolver-core": "3.7.4",
+    "@parcel/optimizer-terser": "2.16.4",
+    "@parcel/package-manager": "2.16.4",
+    "@parcel/packager-js": "2.16.4",
+    "@parcel/packager-raw": "2.16.4",
+    "@parcel/plugin": "2.16.4",
+    "@parcel/resolver-default": "2.16.4",
+    "@parcel/runtime-js": "2.16.4",
+    "@parcel/transformer-js": "2.16.4",
+    "@parcel/transformer-json": "2.16.4",
+    "@parcel/types": "2.16.4",
+    "@parcel/utils": "2.16.4",
+    "@parcel/workers": "2.16.4",
+    "gatsby": {
+      "cookie": "^0.7.2",
+      "path-to-regexp": "0.1.13"
+    },
+    "engine.io-client": {
+      "ws": "^8.23.1"
+    }
   }
 }
