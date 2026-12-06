@@ -89,6 +89,7 @@
     },
     "engine.io-client": {
       "ws": "^8.23.1"
-    }
+    },
+    "webpack-dev-middleware": "^7.4.6"
   }
 }
